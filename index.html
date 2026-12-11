@@ -15,7 +15,7 @@
 :root{--brand:#1F1B16;--brand-d:#000;--hi:#F2CE5C;--sign-fg:#F2CE5C;--stamp:#B3261E;--stamp-light:#F2CE5C;--brand-text:#B3261E}
 </style>
 <link rel="stylesheet" href="style.css">
-<script>{const s=new URLSearchParams(location.search).get('style');if(/^(sign|cafe|tea)$/.test(s))document.documentElement.dataset.style=s}</script>
+<script>{const s=new URLSearchParams(location.search).get('style');if(/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
 </head>
 <body>
 
