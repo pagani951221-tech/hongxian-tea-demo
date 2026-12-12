@@ -7,6 +7,25 @@
 <meta name="color-scheme" content="only light">
 <title>紅線茶鋪｜台中南區仁義街・中興大學</title>
 <meta name="description" content="紅線茶鋪，台中市南區仁義街72-1號，中興大學附近。功夫茶 30 元起、奶茶 45 元起，加珍珠免費。每天 10:00–21:00。">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="紅線茶鋪｜台中南區仁義街・中興大學">
+<meta property="og:description" content="功夫茶 30 元起，奶茶 45 元起，加珍珠不用錢。每天 10:00–21:00，沒有外送，外帶先打電話或傳 LINE。">
+<meta property="og:image" content="https://pagani951221-tech.github.io/hongxian-tea-demo/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pagani951221-tech.github.io/hongxian-tea-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#1F1B16">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"FoodEstablishment","name":"紅線茶鋪","image":"https://pagani951221-tech.github.io/hongxian-tea-demo/img/og.jpg","url":"https://pagani951221-tech.github.io/hongxian-tea-demo/","telephone":"+886-905-470-458","servesCuisine":["手搖飲","茶飲"],"priceRange":"$30–$80","menu":"https://pagani951221-tech.github.io/hongxian-tea-demo/#menu","address":{"@type":"PostalAddress","streetAddress":"仁義街72-1號1樓","addressLocality":"南區","addressRegion":"臺中市","addressCountry":"TW"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"21:00"}]},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"外帶要怎麼訂？","acceptedAnswer":{"@type":"Answer","text":"打電話或傳 LINE 給老闆：0905-470-458。網站的外帶清單可以先選好大小、甜度、冰塊，按「複製點單」貼到 LINE 傳過去。"}},
+{"@type":"Question","name":"有外送嗎？","acceptedAnswer":{"@type":"Answer","text":"沒有外送。平常只有老闆一個人顧店，請到店拿。"}},
+{"@type":"Question","name":"加珍珠要加錢嗎？","acceptedAnswer":{"@type":"Answer","text":"不用，加珍珠免費。"}},
+{"@type":"Question","name":"M 杯和 L 杯差多少？","acceptedAnswer":{"@type":"Answer","text":"M 約 700cc、L 約 960cc。"}},
+{"@type":"Question","name":"可以做熱的、換鮮奶嗎？","acceptedAnswer":{"@type":"Answer","text":"加熱 +5 元；奶系列換鮮奶 +10 元；普洱、抹茶、蜂蜜檸檬換純蜜 +15 元。"}},
+{"@type":"Question","name":"自己帶杯子有優惠嗎？","acceptedAnswer":{"@type":"Answer","text":"自備杯子每杯折 5 元。"}},
+{"@type":"Question","name":"營業時間？哪天休息？","acceptedAnswer":{"@type":"Answer","text":"每天 10:00–21:00（照 Google 地圖）。外帶最晚 20:45 取飲料。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
@@ -15,14 +34,94 @@
 :root{--brand:#1F1B16;--brand-d:#000;--hi:#F2CE5C;--sign-fg:#F2CE5C;--stamp:#B3261E;--stamp-light:#F2CE5C;--brand-text:#B3261E}
 </style>
 <link rel="stylesheet" href="style.css">
-<script>{const s=new URLSearchParams(location.search).get('style');if(/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
+<style>
+/* 頂端公告跑馬燈 */
+.ticker{background:var(--ink);color:#F1EEEA;overflow:hidden;white-space:nowrap;font-size:15px}
+.ticker .tk{display:inline-flex;padding:8px 0;animation:tick 45s linear infinite}
+.ticker span{padding:0 22px}
+.ticker span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hi);margin-right:12px;vertical-align:middle}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* 頁首的外帶點餐按鈕 */
+.bar .order-btn{min-height:44px;padding:0 18px;font-size:16px;gap:8px;flex:none}
+.bar nav a{white-space:nowrap}
+/* 這站選單多一項：平板寬度先收起地址（首屏和時間地點都有寫） */
+@media (min-width:821px) and (max-width:1100px){.bar>span{display:none}}
+@media (max-width:820px){.bar{gap:12px;font-size:14px}.bar>span{flex:1;min-width:0}}
+.last{margin-top:12px;padding:12px 14px;background:var(--ink);color:#F1EEEA;border-radius:var(--r);display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.last b{color:var(--hi)}
+/* 頁尾快速連結：只用外框，底色跟頁尾一樣，字的對比不會掉（各風格頁尾顏色不同，框用目前字色） */
+.foot-nav{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:24px;padding-bottom:20px;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);font-weight:700;text-decoration:none}
+@media (hover:hover){.foot-nav a:hover{text-decoration:underline;text-underline-offset:5px;border-color:currentColor}}
+/* 店家故事 */
+.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);margin:0 var(--m);align-items:center}
+.story .yr{font:900 clamp(96px,16vw,220px)/.9 var(--head);color:var(--brand)}
+.story .yr small{display:block;font:700 clamp(20px,2vw,28px)/1.3 var(--body);color:var(--ink);margin-top:12px}
+.story ol{list-style:none;display:grid;gap:12px;counter-reset:s}
+.story li{background:var(--paper);padding:18px 20px 18px 64px;border-radius:var(--r);position:relative;counter-increment:s}
+.story li::before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.story li b{display:block;font-size:19px}
+/* 大量訂購 */
+.group{margin:0 var(--m);background:var(--ink);color:#F1EEEA;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+.group h3{font-size:clamp(26px,3vw,40px);color:var(--hi)}
+.group p{margin-top:10px;max-width:34em}
+/* 常見問題 */
+.faq{margin:0 var(--m);display:grid;gap:8px;max-width:860px}
+.faq details{background:var(--paper);border-radius:var(--r)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 20px;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--brand);transition:transform 200ms var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--soft)}
+/* 地圖 */
+.map{margin:28px var(--m) 0;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.map iframe{display:block;width:100%;height:clamp(280px,36vw,420px);border:0}
+@media (max-width:760px){.story,.group{grid-template-columns:1fr}.map{margin:24px 0 0;border-radius:0}}
+/* 開頁動畫：一杯飲料裝起來（茶、奶、珍珠、封蓋），每次開瀏覽器只播一次 */
+.intro{position:fixed;inset:0;z-index:100;background:var(--brand);color:var(--sign-fg);display:grid;place-content:center;justify-items:center;gap:18px;cursor:pointer;transition:opacity 250ms var(--ease-std)}
+.intro.out{opacity:0;pointer-events:none}
+.intro svg{width:min(240px,56vw);overflow:visible}
+.intro .it{transform-box:fill-box;animation:drop 360ms var(--ease) both}
+.intro .fill{transform-box:fill-box;transform-origin:bottom;animation:fill 420ms var(--ease) both}
+.intro .i2{animation-delay:.18s}.intro .i3{animation-delay:.36s}.intro .i4{animation-delay:.44s}.intro .i5{animation-delay:.52s}.intro .i6{animation-delay:.64s}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+@keyframes fill{from{transform:scaleY(0)}}
+.intro p{font:900 clamp(24px,5vw,40px)/1.2 var(--head);letter-spacing:.04em;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.ticker .tk{animation:none;flex-wrap:wrap;white-space:normal}.ticker [aria-hidden]{display:none}.intro{display:none}}
+</style>
+<script>{const s=new URLSearchParams(location.search).get('style');if(s&&/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
 </head>
 <body>
+<script>
+{const k='hx-intro';
+if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  sessionStorage.setItem(k,'1');
+  document.body.insertAdjacentHTML('afterbegin',`<div class="intro" aria-hidden="true"><svg viewBox="0 0 200 220">
+<defs><clipPath id="hxCup"><path d="M46 52H154L141 204H59Z"/></clipPath></defs>
+<g clip-path="url(#hxCup)">
+<rect class="fill i1" x="30" y="96" width="140" height="112" fill="#B9773A"/>
+<rect class="fill i2" x="30" y="58" width="140" height="40" fill="#EBDCC4"/>
+<g fill="#2A1C12"><circle class="it i3" cx="80" cy="192" r="8"/><circle class="it i4" cx="100" cy="194" r="8"/><circle class="it i5" cx="120" cy="192" r="8"/><circle class="it i4" cx="90" cy="178" r="8"/><circle class="it i5" cx="111" cy="178" r="8"/></g>
+</g>
+<path d="M46 52H154L141 204H59Z" fill="none" stroke="#F1EEEA" stroke-width="4" stroke-linejoin="round"/>
+<path class="it i6" d="M36 48H164" stroke="#F2CE5C" stroke-width="10" stroke-linecap="round"/></svg><p>沖一杯功夫茶…</p></div>`);
+  const el=document.body.firstElementChild,t=el.querySelector('p');
+  const timer=setTimeout(()=>t.textContent='加珍珠，封好了！',450);
+  const done=()=>{clearTimeout(timer);el.classList.add('out');setTimeout(()=>el.remove(),250)};
+  const end=setTimeout(done,1000);
+  el.addEventListener('click',()=>{clearTimeout(end);done()});
+}}
+</script>
+<div class="ticker" role="region" aria-label="店家公告"><div class="tk">
+  <span>每天 10:00–21:00</span><span>加珍珠不用錢</span><span>沒有外送，大量訂購先打電話或傳 LINE</span><span>自備杯子每杯折 5 元</span><span>外帶最晚取飲料 <b data-last></b></span>
+</div></div>
 
 <header class="sign" id="top">
   <div class="bar">
     <span>台中南區・仁義街 72-1 號・中興大學附近</span>
-    <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#order">外帶清單</a><a href="#visit">時間地點</a><a href="tel:0905470458">0905-470-458</a></nav>
+    <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#group">大量訂購</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0905470458">0905-470-458</a></nav>
+    <a class="btn hi order-btn" href="#order">外帶點餐<span class="num cnt" hidden></span></a>
   </div>
   <h1 class="rise">紅線茶鋪</h1>
 </header>
@@ -46,6 +145,10 @@
     <h2 id="menuTitle" class="reveal">價目表</h2>
     <p class="reveal d1">照店家粉專貼的菜單（2023 年 8 月）。M 約 700cc、L 約 960cc。點品名選大小、甜度和冰塊，再加進外帶清單。</p>
   </div>
+  <div class="when" aria-live="polite">
+    <p><span>外帶取飲料</span><b class="num" id="whenText">—</b></p>
+    <button class="btn hi" id="whenEdit" type="button">改時間</button>
+  </div>
   <div class="wall reveal d2">
     <div class="board" id="board"></div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -68,12 +171,48 @@
   </div>
 </section>
 
+<section id="story" aria-labelledby="storyTitle">
+  <div class="shead in-m"><h2 id="storyTitle" class="reveal">從中山醫到仁義街</h2></div>
+  <div class="story">
+    <p class="yr reveal d1">1<small>個老闆，顧一間店</small></p>
+    <ol class="reveal d2">
+      <li><b>從中山醫搬過來的老店</b>現在開在中興大學附近的仁義街 72-1 號。</li>
+      <li><b>平常只有老闆一個人顧店</b>沒有外送；大量訂購或趕時間，先打電話或傳 LINE 給老闆。</li>
+      <li><b>功夫茶 30 元起，加珍珠不用錢</b>奶茶 45 元起，自備杯子每杯再折 5 元。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="group" aria-labelledby="groupTitle">
+  <div class="group reveal">
+    <div>
+      <h3 id="groupTitle">辦活動、公司要訂很多杯？</h3>
+      <p>平常只有老闆一個人顧店，也沒有外送。大量訂購請先打電話或傳 LINE 給老闆（0905-470-458），確認杯數和取飲料時間。網站的外帶清單可以先選好，按「複製點單」貼到 LINE。</p>
+    </div>
+    <a class="btn hi" href="tel:0905470458">打電話給老闆</a>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
+  <div class="faq reveal d1">
+      <details><summary>外帶要怎麼訂？</summary><p>打電話或傳 LINE 給老闆：0905-470-458。網站的外帶清單可以先選好大小、甜度、冰塊，按「複製點單」貼到 LINE 傳過去。</p></details>
+      <details><summary>有外送嗎？</summary><p>沒有外送。平常只有老闆一個人顧店，請到店拿。</p></details>
+      <details><summary>加珍珠要加錢嗎？</summary><p>不用，加珍珠免費。</p></details>
+      <details><summary>M 杯和 L 杯差多少？</summary><p>M 約 700cc、L 約 960cc。</p></details>
+      <details><summary>可以做熱的、換鮮奶嗎？</summary><p>加熱 +5 元；奶系列換鮮奶 +10 元；普洱、抹茶、蜂蜜檸檬換純蜜 +15 元。</p></details>
+      <details><summary>自己帶杯子有優惠嗎？</summary><p>自備杯子每杯折 5 元。</p></details>
+      <details><summary>營業時間？哪天休息？</summary><p>每天 10:00–21:00（照 Google 地圖）。外帶最晚 <span class="num" data-last></span> 取飲料。</p></details>
+  </div>
+</section>
+
 <section id="visit" aria-labelledby="visitTitle">
   <div class="shead in-m"><h2 id="visitTitle" class="reveal">時間地點</h2></div>
   <div class="visit">
     <div class="reveal d1">
       <h3 id="dayTitle">營業時間</h3>
       <ul class="hours num" id="hours"></ul>
+      <p class="last"><span>外帶最晚取飲料</span><b class="num" data-last></b></p>
     </div>
     <div class="reveal d2">
       <h3>地址</h3>
@@ -89,20 +228,30 @@
       </div>
     </div>
   </div>
+  <div class="map reveal"><iframe src="https://www.google.com/maps?q=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F&amp;output=embed" title="紅線茶鋪在 Google 地圖上的位置" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
 </main>
 
 <footer>
   <div class="big" aria-hidden="true">紅線茶鋪</div>
+  <nav class="foot-nav" aria-label="頁尾選單">
+    <a href="#menu">價目表</a><a href="#order">外帶清單</a><a href="#story">店家故事</a><a href="#group">大量訂購</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0905470458">打電話 0905-470-458</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a><a href="#top">回到最上面 ↑</a>
+  </nav>
   <div class="meta">
-    <p>臺中市南區仁義街 72-1 號 1 樓・電話／LINE <span class="num">0905-470-458</span>・每天 10:00–21:00</p>
+    <p>臺中市南區仁義街 72-1 號 1 樓・電話／LINE <span class="num">0905-470-458</span>・每天 10:00–21:00・外帶最晚取飲料 <span class="num" data-last></span></p>
     <p class="credit">提案用示範網站，非店家官方網站。價目表照店家 Facebook 粉專貼的菜單，營業時間照 Google 地圖，客人評論節錄自 Google 地圖。照片是 Unsplash 的示意圖，不是店家飲料：三杯手搖飲 Snapper、冰紅茶 Alexander Duncan（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
   </div>
 </footer>
 
+<div class="upsell" id="upsell" role="dialog" aria-labelledby="upTitle" hidden>
+  <p><b id="upTitle">再帶一杯蜂蜜牛奶？</b><span>客人首推・L 半糖少冰 <span class="num" id="upPrice"></span></span></p>
+  <button class="btn hi" id="upAdd" type="button">加一杯</button>
+  <button class="btn line" id="upNo" type="button">不用</button>
+</div>
 <div class="callbar">
-  <a class="btn" href="tel:0905470458">打給老闆</a>
-  <a class="btn hi" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F" target="_blank" rel="noopener">導航</a>
+  <a class="btn" href="tel:0905470458">打電話</a>
+  <a class="btn hi" href="#order">外帶清單<span class="num cnt" hidden></span></a>
+  <a class="btn ink" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F" target="_blank" rel="noopener">導航</a>
 </div>
 
 <script src="menu.js"></script>
@@ -117,6 +266,10 @@ const SUGAR=['正常糖','少糖','半糖','微糖','無糖'],ICE=['正常冰','
 const DAYS=['日','一','二','三','四','五','六'];
 const SLOTS=[[600,1260]];
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+{const tk=document.querySelector('.ticker .tk');tk.insertAdjacentHTML('beforeend',[...tk.children].map(c=>c.outerHTML.replace('<span','<span aria-hidden="true"')).join(''))}
+// 最晚取飲料＝打烊前 15 分（和取飲料時間選單同一個規則）
+document.querySelectorAll('[data-last]').forEach(el=>el.textContent=SLOTS.map(([,e])=>fmt(e-15)).join('、'));
+console.assert(document.querySelector('[data-last]').textContent==='20:45','最晚取飲料應為 20:45（FAQ 結構化資料也寫 20:45）');
 const openDay=()=>true;
 function status(now){
   const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
@@ -209,14 +362,25 @@ function render(){
   }
   document.getElementById('lines').innerHTML=lines.join('')||'<li class="empty">還沒選，點品名選好甜度冰塊，再按「加入外帶清單」</li>';
   document.getElementById('count').textContent=n+' 杯';
+  document.querySelectorAll('.cnt').forEach(c=>{c.hidden=!n;c.textContent=n});
   document.getElementById('copy').disabled=n===0;
   board.querySelectorAll('.add').forEach(b=>{const k=[...cart.values()].filter(c=>c.i===+b.dataset.quick).reduce((s,c)=>s+c.n,0);b.textContent=k?'×'+k:'＋';b.classList.toggle('has',k>0)});
   animateTotal(sum);
 }
+// 加購推薦：第一次加飲料時推薦客人首推的半糖蜂蜜牛奶（菜單上的品項和價格），每次開頁只問一次
+const HONEY=MENU.findIndex(m=>m.name==='蜂蜜牛奶'),HONEY_OPT={size:'L',sugar:'半糖',ice:'少冰',pearl:false},up=document.getElementById('upsell');let asked=false;
+console.assert(HONEY>=0&&priceOf(MENU[HONEY],HONEY_OPT)===65,'蜂蜜牛奶 L 應為 65');
+document.getElementById('upPrice').textContent=money(priceOf(MENU[HONEY],HONEY_OPT));
+function offerHoney(i){
+  if(asked||i===HONEY||[...cart.values()].some(c=>c.i===HONEY))return;
+  asked=true;up.hidden=false;
+}
+document.getElementById('upAdd').addEventListener('click',()=>{addCup(HONEY,HONEY_OPT);up.hidden=true});
+document.getElementById('upNo').addEventListener('click',()=>{up.hidden=true});
 document.getElementById('menu').addEventListener('click',e=>{
-  if(e.target.closest('#addBtn')){addCup(cur,chosen());return}
+  if(e.target.closest('#addBtn')){addCup(cur,chosen());offerHoney(cur);return}
   const qb=e.target.closest('[data-quick]');
-  if(qb){const i=+qb.dataset.quick,m=MENU[i];addCup(i,m.cat==='咖啡'?{size:'',sugar:'',ice:'',pearl:false}:{size:m.l?'L':'',sugar:'半糖',ice:'少冰',pearl:false});return}
+  if(qb){const i=+qb.dataset.quick,m=MENU[i];addCup(i,m.cat==='咖啡'?{size:'',sugar:'',ice:'',pearl:false}:{size:m.l?'L':'',sugar:'半糖',ice:'少冰',pearl:false});offerHoney(i);return}
   const b=e.target.closest('button[data-d]');
   if(b){const c=cart.get(b.dataset.k);c.n+=+b.dataset.d;if(c.n<=0)cart.delete(b.dataset.k);render()}
 });
@@ -236,6 +400,12 @@ console.assert(pickupOptions(new Date(2026,11,11,12,0))[0]==='今天 12:15','中
 console.assert(pickupOptions(new Date(2026,11,11,22,0))[0]==='明天 10:00','打烊後應跳到明天');
 const pick=document.getElementById('pickup');
 pick.innerHTML=pickupOptions(now).map(t=>`<option>${t}</option>`).join('');
+const whenText=document.getElementById('whenText'),syncWhen=()=>whenText.textContent=pick.value;
+syncWhen();pick.addEventListener('change',syncWhen);
+document.getElementById('whenEdit').addEventListener('click',()=>{
+  pick.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});pick.focus({preventScroll:true});
+  try{pick.showPicker()}catch{} // 不支援的瀏覽器只捲過去
+});
 
 document.getElementById('copy').addEventListener('click',async()=>{
   const items=[...cart.values()].map(({i,o,n})=>{const[a,b]=label(MENU[i],o);return `${a}${b?'（'+b+'）':''} ×${n}`}).join('、');
