@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>紅線茶舖｜台中南區仁義街・中興大學（外帶單風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 外帶單風格：店裡的點單紙右邊留了「數量」「甜度冰量」兩欄給客人用原子筆填。老闆一個人顧店、沒有外送，所以這頁就是那兩欄：左邊挑、右邊填好，複製貼到 LINE 或照著念給老闆聽。顏色是原子筆的藍。 */
+:root{--bg:#EDF0F4;--paper:#FFFFFF;--ink:#1B2333;--soft:#4B5468;--line:#D5DBE5;--blue:#2747A6;--blue-d:#1B3580;--tint:#E3E9F7;--m:clamp(16px,3.4vw,48px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:var(--blue-d)}}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+@media (hover:hover){.btn.line:hover{background:var(--tint)}}
+
+header{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+header img{width:44px;border-radius:50%}
+header b{font-size:19px;font-weight:900;letter-spacing:.1em;margin-right:auto}
+header .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
+
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:end;padding-top:clamp(18px,3vw,40px);padding-bottom:clamp(24px,3vw,40px)}
+h1{font-size:clamp(32px,4vw,54px);line-height:1.3;font-weight:900;letter-spacing:.04em}
+.intro p{color:var(--soft);font-size:16px;max-width:30em}
+
+/* 左邊挑，右邊填 */
+.desk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-bottom:clamp(56px,8vw,96px)}
+.pick{background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-size:16px;color:var(--soft)}
+@media (hover:hover){.tabs a:hover{background:var(--tint);color:var(--ink)}}
+.list{columns:2 300px;column-gap:28px;padding:10px 20px 20px}
+.cat{break-inside:avoid;padding-top:14px;scroll-margin-top:12px}
+.cat h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;font-weight:900;letter-spacing:.08em;padding-bottom:4px;border-bottom:2px solid var(--ink)}
+.cat h2 small{font-size:13px;font-weight:400;color:var(--soft);letter-spacing:.02em}
+.row{display:grid;grid-template-columns:1fr 60px 60px;gap:4px;align-items:center;border-bottom:1px solid var(--line)}
+.row>span{font-weight:500}
+.p{min-height:44px;border:0;border-radius:6px;background:none;font:500 16px "Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;transition:background-color 150ms}
+.p small{font-size:13px;color:var(--soft);margin-right:3px}
+@media (hover:hover){.p:hover{background:var(--tint)}}
+.p.got{color:var(--blue);font-weight:700;background:var(--tint)}
+.na{text-align:center;color:var(--soft)}
+
+/* 外帶單本身：白紙、藍色原子筆字 */
+.ticket{position:sticky;top:16px;background:var(--paper);border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(27,35,51,.5);scroll-margin-top:12px}
+.th{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:18px 20px 12px;border-bottom:2px solid var(--ink)}
+.th h2{font-size:22px;font-weight:900;letter-spacing:.1em}
+.th span{font-size:14px;color:var(--soft)}
+#lines{list-style:none;max-height:min(52vh,520px);overflow-y:auto}
+#lines li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 20px;border-bottom:1px solid var(--line)}
+#lines b{color:var(--blue);font-weight:700}
+#lines .sub{text-align:right;font-variant-numeric:tabular-nums;color:var(--blue);font-weight:700}
+#lines .opt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:16px "Noto Sans TC",sans-serif;color:var(--ink)}
+.qty{display:inline-flex;align-items:center;margin-left:auto;border:1px solid var(--line);border-radius:8px}
+.qty button{width:44px;min-height:44px;border:0;background:none;font:700 20px "Noto Sans TC",sans-serif;color:var(--blue);cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding:26px 20px;color:var(--soft);font-size:16px}
+.tf{padding:16px 20px 20px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;font-weight:700}
+.sum #total{font-size:30px;color:var(--blue);font-variant-numeric:tabular-nums}
+.tf .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tf p{margin-top:12px;font-size:14px;color:var(--soft)}
+
+/* 下面：店的事 */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.facts p{padding:22px 22px 26px 0;font-size:16px;color:var(--soft)}
+.facts p+p{padding-left:22px;border-left:1px solid var(--line)}
+.facts b{display:block;color:var(--ink);font-size:19px}
+.facts a{display:inline-block;padding:10px 0;font-weight:700;color:var(--blue);text-underline-offset:5px}
+
+footer{border-top:1px solid var(--line);margin-top:clamp(40px,6vw,72px);padding:32px var(--m) 120px;max-width:1280px;margin-left:auto;margin-right:auto;font-size:15px;color:var(--soft)}
+footer b{color:var(--ink)}
+footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink);text-underline-offset:5px}
+
+/* 手機：外帶單在菜單下面，底部一條帶你過去 */
+.bar{display:none}
+@media (max-width:900px){
+  .intro,.desk{grid-template-columns:1fr}
+  .ticket{position:static}
+  #lines{max-height:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts p:nth-child(3){padding-left:0;border-left:0}
+  .facts p:nth-child(n+3){border-top:1px solid var(--line)}
+  .bar{position:fixed;left:10px;right:10px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;background:var(--ink);color:#fff;border-radius:12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms}
+  .bar[hidden]{opacity:0;translate:0 20px;pointer-events:none}
+  .bar .btn{min-height:44px;background:#fff;color:var(--ink)}
+}
+@media (max-width:520px){
+  .list{padding:4px 14px 16px}
+  .row{grid-template-columns:1fr 56px 56px}
+  .facts{grid-template-columns:1fr}
+  .facts p,.facts p+p{padding-left:0;border-left:0}
+  .facts p+p{border-top:1px solid var(--line)}
+  header .tel{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <img src="img/own/avatar.jpg" width="150" height="150" alt="">
+  <b>紅線茶舖</b>
+  <a class="tel num" href="tel:0905470458">0905-470-458</a>
+  <a class="btn" href="tel:0905470458">打電話</a>
+</header>
+
+<main>
+<section class="wrap intro">
+  <h1>先寫好外帶單，<br>再打給老闆。</h1>
+  <p>老闆一個人顧店，沒有外送。按 M 或 L 加一杯，右邊選甜度、冰塊和杯數，複製貼到 LINE，或照著念給老闆聽。M 約 700cc、L 約 960cc，加珍珠不用錢。</p>
+</section>
+
+<div class="wrap desk">
+  <section class="pick" aria-labelledby="mt">
+    <h2 id="mt" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">價目</h2>
+    <nav class="tabs" id="tabs" aria-label="分類"></nav>
+    <div class="list" id="list"></div>
+    <p style="padding:0 20px 18px;font-size:14px;color:var(--soft)">照店家粉專貼的菜單（2023 年 8 月），價格以現場為準。</p>
+  </section>
+
+  <section class="ticket" id="ticket" aria-labelledby="tt">
+    <div class="th"><h2 id="tt">外帶單</h2><span id="ct" aria-live="polite">外帶清單 0 杯・$0</span></div>
+    <ul id="lines"></ul>
+    <p class="empty" id="empty">還沒有飲料。按左邊的 M 或 L 價格，加一杯進來。</p>
+    <div class="tf">
+      <div class="sum"><span>合計</span><span id="total">$0</span></div>
+      <div class="acts"><button class="btn line" type="button" id="copy">複製點單</button><a class="btn" href="tel:0905470458">打電話訂</a></div>
+      <p>這裡不會送出訂單。做熱的 +5 元；奶系列換鮮奶 +10、普洱、抹茶、蜂蜜檸檬換純蜜 +15，打電話時跟老闆說；自己帶杯子每杯折 5 元。</p>
+    </div>
+  </section>
+</div>
+
+<section class="wrap facts" id="where" aria-label="時間地點">
+  <p><b class="num">每天 10:00–21:00</b>照 Google 地圖。</p>
+  <p><b>仁義街 72-1 號 1 樓</b>臺中市南區，中興大學附近。<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F">Google 地圖導航</a></p>
+  <p><b>辦活動要很多杯</b>大量訂購請先打電話或傳 LINE，確認杯數和取飲料時間。</p>
+  <p><b>從中山醫搬過來</b>現在開在仁義街，客人在 Google 地圖上最常提的是半糖蜂蜜牛奶。</p>
+</section>
+</main>
+
+<footer><b>紅線茶舖</b>・臺中市南區仁義街 72-1 號 1 樓・電話／LINE 0905-470-458・每天 10:00–21:00<br>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F">Google 地圖導航</a><br>
+提案用示範網站，非店家官方網站。照片取自店家 Instagram（店標），價目照店家粉專貼的菜單。</footer>
+
+<div class="bar" id="bar" hidden><span id="bt"></span><a class="btn" href="#ticket">看外帶單</a></div>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const SWEET=['正常糖','少糖','半糖','微糖','無糖'],ICE=['正常冰','少冰','微冰','去冰','熱'];
+  const cats=[...new Set(MENU.map(m=>m.cat))],list=document.getElementById('list'),lines=document.getElementById('lines');
+  document.getElementById('tabs').innerHTML=cats.map((c,i)=>`<a href="#c${i}">${c}</a>`).join('');
+  const btn=(m,s)=>{const v=s==='L'?m.l:m.m;if(v==null)return '<span class="na">—</span>';const z=m.l==null?'':s;
+    return `<button class="p" type="button" data-n="${m.name}" data-s="${z}" data-v="${v}" aria-label="加一杯 ${m.name} ${z?z+' 杯 ':''}${v} 元">${z?`<small>${z}</small>`:''}${v}</button>`};
+  list.innerHTML=cats.map((c,i)=>{const note=CATS[c]&&CATS[c].note;
+    return `<div class="cat" id="c${i}"><h2>${c}${note?`<small>${note}</small>`:''}</h2>`+MENU.filter(m=>m.cat===c).map(m=>`<div class="row"><span>${m.name}</span>${btn(m,'M')}${btn(m,'L')}</div>`).join('')+`</div>`}).join('');
+  const order=[];// {n,s,v,q,sweet,ice}
+  const cost=o=>(o.v+(o.ice==='熱'?5:0))*o.q;
+  const opts=(a,cur)=>a.map(x=>`<option${x===cur?' selected':''}>${x}</option>`).join('');
+  const draw=()=>{
+    lines.innerHTML=order.map((o,i)=>`<li data-i="${i}"><span><b>${o.n}</b>${o.s?` ${o.s} 杯`:''}</span><span class="sub">$${cost(o)}</span>`+
+      `<div class="opt"><select data-k="sweet" aria-label="${o.n} 甜度">${opts(SWEET,o.sweet)}</select>`+
+      `<select data-k="ice" aria-label="${o.n} 冰塊">${opts(o.n.includes('（冰）')?ICE.slice(0,4):ICE,o.ice)}</select>`+
+      `<span class="qty"><button type="button" data-d="-1" aria-label="${o.n} 少一杯">−</button><output>${o.q}</output><button type="button" data-d="1" aria-label="${o.n} 多一杯">＋</button></span></div></li>`).join('');
+    const n=order.reduce((a,o)=>a+o.q,0),sum=order.reduce((a,o)=>a+cost(o),0),t=`外帶清單 ${n} 杯・$${sum}`;
+    document.getElementById('ct').textContent=t;document.getElementById('bt').textContent=t;
+    document.getElementById('total').textContent=`$${sum}`;
+    document.getElementById('empty').hidden=!!n;document.getElementById('bar').hidden=!n;
+    const got=new Set(order.map(o=>o.n+o.s));
+    list.querySelectorAll('.p').forEach(b=>b.classList.toggle('got',got.has(b.dataset.n+b.dataset.s)));
+  };
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('.p');if(!b)return;
+    const o=order.find(o=>o.n===b.dataset.n&&o.s===b.dataset.s&&o.sweet==='半糖'&&o.ice==='少冰');
+    o?o.q++:order.push({n:b.dataset.n,s:b.dataset.s,v:+b.dataset.v,q:1,sweet:'半糖',ice:'少冰'});draw();
+  });
+  lines.addEventListener('click',e=>{
+    const b=e.target.closest('[data-d]');if(!b)return;const i=+b.closest('li').dataset.i;
+    order[i].q+=+b.dataset.d;if(order[i].q<1)order.splice(i,1);draw();
+  });
+  lines.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;order[+s.closest('li').dataset.i][s.dataset.k]=s.value;draw()});
+  document.getElementById('copy').addEventListener('click',e=>{
+    if(!order.length)return;
+    const t=order.map(o=>`${o.n}${o.s?' '+o.s:''} ${o.sweet} ${o.ice} ×${o.q} $${cost(o)}`).join('\n')+`\n合計 $${order.reduce((a,o)=>a+cost(o),0)}`;
+    navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{e.target.textContent='已複製';setTimeout(()=>e.target.textContent='複製點單',1500)});
+  });
+  draw();
+}
+</script>
+</body></html>

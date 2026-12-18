@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>紅線茶舖｜台中南區仁義街・中興大學（店標風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 店標風格：紅線的店標是一顆圓圓的圖案，像蓋在紙上的印。整頁就是米色紙＋朱紅印泥，店名照招牌直著寫，分類名也直排，像印章旁的落款。 */
+:root{--bg:#F4EEE3;--paper:#FBF8F1;--ink:#241E1A;--soft:#5C5249;--line:#DCD1BF;--red:#A72A1E;--red-d:#86211A;--m:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--m)}
+.serif{font-family:"Noto Serif TC",serif}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:2px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
+@media (hover:hover){.btn:hover{background:var(--red-d)}}
+.btn:active{transform:scale(.98)}
+
+header{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+header b{font:900 20px "Noto Serif TC",serif;letter-spacing:.2em;margin-right:auto}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;padding:10px 0}
+@media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
+
+/* 首屏：直書店名、一顆大店標、右邊三句話 */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{writing-mode:vertical-rl;font:900 clamp(56px,7vw,104px)/1.1 "Noto Serif TC",serif;letter-spacing:.18em;color:var(--ink)}
+.hero .seal{width:min(100%,440px);justify-self:center}
+.hero .where{font-size:16px;color:var(--soft)}
+.hero .where span{white-space:nowrap}
+.hero .lead{margin-top:14px;font:600 clamp(24px,2.4vw,32px)/1.6 "Noto Serif TC",serif;text-wrap:pretty}
+.three{list-style:none;margin-top:26px;border-top:2px solid var(--red)}
+.three li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.three b{color:var(--red);font-weight:700}
+.acts{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.acts .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
+
+/* 價目：分類名直排、朱紅；品項一列一列，M／L 兩個價格就是按鈕 */
+.menu{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
+.mh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+h2{font:900 clamp(32px,3.8vw,50px)/1.3 "Noto Serif TC",serif;letter-spacing:.12em}
+.mh p{max-width:30em;color:var(--soft);font-size:16px}
+.cols{columns:2 420px;column-gap:clamp(28px,5vw,72px)}
+.cat{break-inside:avoid;display:grid;grid-template-columns:44px 1fr;gap:0 14px;margin-bottom:34px}
+.cat h3{writing-mode:vertical-rl;font:900 22px/1 "Noto Serif TC",serif;letter-spacing:.24em;color:var(--red);border-right:2px solid var(--red);padding-right:10px;justify-self:start}
+.hd,.row{display:grid;grid-template-columns:1fr 58px 58px;gap:6px;align-items:center}
+.hd{font-size:13px;color:var(--soft);padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.hd span+span{text-align:center}
+.row{border-bottom:1px solid var(--line)}
+.row>span{font-weight:500}
+.p{min-height:44px;border:1px solid transparent;background:none;font:500 17px "Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;border-radius:2px;transition:background-color 150ms,color 150ms}
+@media (hover:hover){.p:hover{border-color:var(--red)}}
+.p[aria-pressed="true"]{background:var(--red);color:#fff;font-weight:700}
+.na{text-align:center;color:var(--soft)}
+.extra{margin-top:8px;color:var(--soft);font-size:16px;max-width:46em}
+
+/* 店的事：三段話，左邊細細一條紅線 */
+.shop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(64px,9vw,120px)}
+.shop .say p{padding:4px 0 4px 22px;border-left:2px solid var(--red);margin-bottom:22px;font-size:18px}
+.shop .say b{display:block;font:600 22px "Noto Serif TC",serif}
+.shop dl{display:grid;grid-template-columns:6em 1fr;border-top:1px solid var(--ink)}
+.shop dt,.shop dd{padding:14px 0;border-bottom:1px solid var(--line)}
+.shop dt{color:var(--soft)}
+.shop dd a{font-weight:700;text-underline-offset:5px;display:inline-block;padding:10px 0;margin:-10px 0}
+
+footer{border-top:1px solid var(--line);padding:36px var(--m) 130px;max-width:1240px;margin:0 auto;font-size:15px;color:var(--soft)}
+footer b{color:var(--ink)}
+footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink);text-underline-offset:5px}
+
+.cart{position:fixed;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 22px;background:var(--ink);color:#fff;border-radius:4px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5);transition:opacity 200ms,translate 200ms}
+.cart[hidden]{display:flex;opacity:0;translate:-50% 20px;pointer-events:none}
+.cart .btn{min-height:44px}
+.cart .ghost{background:transparent;border:1px solid #6d625a}
+
+@media (max-width:960px){
+  header nav{display:none}
+  .hero{grid-template-columns:auto minmax(0,1fr)}
+  .hero .txt{grid-column:1/-1}
+  .shop{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .hero h1{font-size:50px}
+  .hd,.row{grid-template-columns:1fr 52px 52px;gap:4px}
+  .cat{grid-template-columns:36px 1fr;gap:0 10px}
+  .cat h3{font-size:19px;padding-right:6px}
+  .three li{grid-template-columns:1fr;gap:0}
+  .cart{left:10px;right:10px;translate:none;justify-content:space-between;padding-left:16px}
+  .cart[hidden]{translate:0 20px}
+  .cart .ghost{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="wrap">
+  <b>紅線茶舖</b>
+  <nav aria-label="主選單"><a href="#menu">價目</a><a href="#shop">時間地點</a></nav>
+  <a class="btn" href="tel:0905470458">打電話</a>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1>紅線茶舖</h1>
+  <img class="seal" src="img/own/mark-red.png" width="600" height="600" alt="紅線茶舖的圓形店標" fetchpriority="high">
+  <div class="txt">
+    <p class="where"><span>台中南區・仁義街 72-1 號</span>・<span>每天 10:00–21:00</span></p>
+    <p class="lead">從中山醫搬到仁義街的老茶舖，<br>平常老闆一個人顧店。</p>
+    <ul class="three">
+      <li><b>加珍珠</b><span>不用錢。</span></li>
+      <li><b class="num">M 杯・L 杯</b><span>M 約 700cc、L 約 960cc。功夫茶 M 30、L 35。</span></li>
+      <li><b>自己帶杯子</b><span>每杯折 5 元。</span></li>
+    </ul>
+    <div class="acts"><a class="btn" href="#menu">看價目</a><a class="tel num" href="tel:0905470458">打給老闆 0905-470-458</a></div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="mt">
+  <div class="wrap">
+    <div class="mh">
+      <h2 id="mt">價目</h2>
+      <p>照店家粉專貼的菜單（2023 年 8 月），價格以現場為準。按 M 或 L 的價格加一杯進外帶清單，再按一次拿掉。</p>
+    </div>
+    <div class="cols" id="cols"></div>
+    <p class="extra">加熱 +5 元。甜度、冰塊打電話時跟老闆說。客人在 Google 地圖上最常提的是半糖蜂蜜牛奶。</p>
+  </div>
+</section>
+
+<section class="wrap shop" id="shop">
+  <div class="say">
+    <h2 style="margin-bottom:28px">一個人顧的店</h2>
+    <p><b>沒有外送</b>平常只有老闆一個人顧店，請到店拿。</p>
+    <p><b>趕時間先打電話</b>電話和 LINE 都是 0905-470-458，先說好大小、甜度、冰塊。</p>
+    <p><b>辦活動要很多杯</b>大量訂購請先打電話或傳 LINE，確認杯數和取飲料時間。</p>
+  </div>
+  <dl>
+    <dt>營業時間</dt><dd class="num">每天 10:00–21:00（照 Google 地圖）</dd>
+    <dt>地址</dt><dd>臺中市南區仁義街 72-1 號 1 樓<br>中興大學附近</dd>
+    <dt>電話／LINE</dt><dd><a class="num" href="tel:0905470458">0905-470-458</a></dd>
+    <dt>導航</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F">Google 地圖導航</a></dd>
+  </dl>
+</section>
+</main>
+
+<footer id="where"><b>紅線茶舖</b>・臺中市南區仁義街 72-1 號 1 樓・電話／LINE 0905-470-458・每天 10:00–21:00<br>
+<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F">Google 地圖導航</a><br>
+提案用示範網站，非店家官方網站。照片取自店家 Instagram：店標取自大頭貼、去底改成朱紅色；價目照店家粉專貼的菜單。</footer>
+
+<div class="cart" id="cart" hidden aria-live="polite"><span id="ct"></span><button class="btn ghost" type="button" id="copy">複製點單</button><a class="btn" href="tel:0905470458">打電話訂</a></div>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script>
+{
+  const cols=document.getElementById('cols'),picked=new Map();
+  const btn=(m,s)=>{const v=s==='L'?m.l:m.m;if(v==null)return '<span class="na">—</span>';const z=m.l==null?'':s;
+    return `<button class="p" type="button" data-n="${m.name}" data-s="${z}" data-v="${v}" aria-pressed="false" aria-label="${m.name} ${z?z+' 杯 ':''}${v} 元">${v}</button>`};
+  cols.innerHTML=[...new Set(MENU.map(m=>m.cat))].map(c=>{const note=CATS[c]&&CATS[c].note;
+    return `<div class="cat"><h3>${c}</h3><div><div class="hd"><span>${note||''}</span><span>M</span><span>L</span></div>`+
+      MENU.filter(m=>m.cat===c).map(m=>`<div class="row"><span>${m.name}</span>${btn(m,'M')}${btn(m,'L')}</div>`).join('')+`</div></div>`}).join('');
+  const cart=document.getElementById('cart'),ct=document.getElementById('ct');
+  cols.addEventListener('click',e=>{
+    const b=e.target.closest('.p');if(!b)return;
+    const k=b.dataset.n+b.dataset.s,on=!picked.has(k);
+    on?picked.set(k,{n:b.dataset.n,s:b.dataset.s,v:+b.dataset.v}):picked.delete(k);
+    b.setAttribute('aria-pressed',on);
+    const sum=[...picked.values()].reduce((a,x)=>a+x.v,0);
+    ct.textContent=`外帶清單 ${picked.size} 杯・$${sum}`;cart.hidden=!picked.size;
+  });
+  document.getElementById('copy').addEventListener('click',e=>{
+    const t=[...picked.values()].map(x=>`${x.n}${x.s?' '+x.s:''} 1 杯 $${x.v}`).join('\n');
+    navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>{e.target.textContent='已複製';setTimeout(()=>e.target.textContent='複製點單',1500)});
+  });
+}
+</script>
+</body></html>
