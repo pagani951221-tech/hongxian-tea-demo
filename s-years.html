@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/mark-red.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>紅線茶舖｜台中南區仁義街・中興大學（歷年風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -25,11 +25,44 @@ header nav{display:flex;gap:26px;margin-right:12px}
 header nav a{text-decoration:none;padding:10px 0}
 @media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 
-/* 首屏：2023 年那張點單紙放很大，字在右下 */
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(48px,7vw,96px)}
-.hero figure img{width:100%;border-radius:2px;box-shadow:0 1px 0 var(--line),0 24px 48px -30px rgba(30,42,61,.55)}
+/* 首屏：特大的「2021 ── 2026」像年表橫在最上面，那疊點單紙壓在年份上；開場時紙一張一張落下疊好，往下捲時那疊紙散開、年份往上退 */
+main{overflow-x:clip}
+.hero{--yf:clamp(60px,12.4vw,180px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);padding-top:clamp(16px,2.4vw,32px);padding-bottom:clamp(56px,8vw,104px)}
+.yr{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:clamp(12px,2vw,28px);font:900 var(--yf)/1 "Noto Serif TC",serif;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em;color:var(--navy);pointer-events:none;user-select:none}
+.yr i{flex:1;height:max(3px,.03em);background:currentColor;transform-origin:left}
+.stack{grid-column:2/8;grid-row:1/3;margin-top:calc(var(--yf)*.85);position:relative;z-index:1}
+.stack img{width:100%;border-radius:2px;box-shadow:0 1px 0 var(--line),0 24px 48px -30px rgba(30,42,61,.55)}
+.stack .s3,.stack .s2{position:absolute;left:0;top:0}
+.stack .s3{transform:translate(4%,-7%) rotate(5deg)}
+.stack .s2{transform:translate(-3%,-4%) rotate(-3.5deg)}
+.stack .s1{position:relative}
 .hero figcaption{margin-top:12px;font-size:14px;color:var(--soft)}
+.hero .txt{grid-column:8/13;grid-row:2;align-self:end;padding-left:clamp(0px,1.6vw,24px);position:relative;z-index:2}
+.lead i{font-style:normal;font-variant-numeric:tabular-nums}
 h1{font:900 clamp(38px,3.8vw,56px)/1.3 "Noto Serif TC",serif;letter-spacing:.04em}
+@media (prefers-reduced-motion:no-preference){
+  .yr span{animation:hx-rise 1.1s cubic-bezier(.16,1,.3,1) both}
+  .yr span:last-child{animation-delay:.08s}
+  .yr i{animation:hx-line 1.1s cubic-bezier(.65,0,.35,1) .1s both}
+  .stack img{animation:hx-drop .8s cubic-bezier(.16,1,.3,1) both}
+  .stack .s2{animation-delay:.14s}.stack .s1{animation-delay:.28s}
+}
+@keyframes hx-rise{from{opacity:0;translate:0 24%}}
+@keyframes hx-line{from{scale:0 1}}
+@keyframes hx-drop{from{opacity:0;translate:0 -60px}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .yr{animation:hx-back linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+    .stack .s3{animation:hx-drop .8s cubic-bezier(.16,1,.3,1) both,hx-fan3 linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+    .stack .s2{animation:hx-drop .8s cubic-bezier(.16,1,.3,1) .14s both,hx-fan2 linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+    .stack .s1{animation:hx-drop .8s cubic-bezier(.16,1,.3,1) .28s both,hx-fan1 linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+  }
+}
+@keyframes hx-back{to{transform:translateY(-28%);opacity:.2}}
+@keyframes hx-fan3{to{transform:translate(18%,-10%) rotate(11deg)}}
+@keyframes hx-fan2{to{transform:translate(-16%,-6%) rotate(-9deg)}}
+@keyframes hx-fan1{to{transform:translateY(-5%) scale(1.04)}}
 .lead{margin-top:18px;text-wrap:pretty}
 .hero dl{margin-top:22px;border-top:1px solid var(--ink)}
 .hero dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
@@ -86,7 +119,10 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 @media (max-width:900px){
   header nav{display:none}
-  .hero,.yh,.mh{grid-template-columns:1fr}
+  .yh,.mh{grid-template-columns:1fr}
+  .hero{--yf:14vw}
+  .stack{grid-column:1/-1;margin-top:calc(var(--yf)*1.1 + 24px)}
+  .hero .txt{grid-column:1/-1;grid-row:3;padding:32px 0 0}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .info{grid-template-columns:1fr}
 }
@@ -97,6 +133,8 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   .cart .ghost{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 店標圖左右被切平，開場時修成圓的 */
+.lx-intro img{-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
 </style></head><body>
 <header class="wrap">
   <img src="img/own/avatar.jpg" width="150" height="150" alt="">
@@ -107,13 +145,16 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <main>
 <section class="wrap hero">
-  <figure>
-    <img src="img/own/ig01.webp" width="640" height="452" alt="紅線茶舖的點單紙：功夫茶、調味濃縮汁、奶茶、鮮奶、鮮果系列，M、L 兩欄價格" fetchpriority="high">
-    <figcaption>2023 年 7 月，店家在 Instagram 貼的點單紙。</figcaption>
+  <p class="yr" aria-hidden="true"><span>2021</span><i></i><span>2026</span></p>
+  <figure class="stack">
+    <img class="s3" src="img/own/ig03.webp" width="640" height="464" alt="">
+    <img class="s2" src="img/own/ig02.webp" width="640" height="464" alt="">
+    <img class="s1" src="img/own/ig01.webp" width="640" height="452" alt="紅線茶舖的點單紙：功夫茶、調味濃縮汁、奶茶、鮮奶、鮮果系列，M、L 兩欄價格" fetchpriority="high">
+    <figcaption>2023 年 7 月，店家在 Instagram 貼的點單紙；底下壓著 2021、2022 年的。</figcaption>
   </figure>
-  <div>
-    <h1>一張點單紙，<br>從 30 元開始。</h1>
-    <p class="lead">從中山醫搬到仁義街的老茶舖，平常老闆一個人顧店。功夫茶 M 杯 30、L 杯 35，加珍珠不用錢。</p>
+  <div class="txt">
+    <h1 data-lines>一張點單紙，<br>從 30 元開始。</h1>
+    <p class="lead">從中山醫搬到仁義街的老茶舖，平常老闆一個人顧店。功夫茶 M 杯 <i data-count>30</i>、L 杯 <i data-count>35</i>，加珍珠不用錢。</p>
     <dl class="num">
       <div><dt>地址</dt><dd>南區仁義街 72-1 號</dd></div>
       <div><dt>營業</dt><dd>每天 10:00–21:00</dd></div>
@@ -125,10 +166,10 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <section class="wrap years" id="years" aria-labelledby="yt">
   <div class="yh">
-    <h2 id="yt">歷年的點單紙</h2>
+    <h2 id="yt" data-lines>歷年的點單紙</h2>
     <p>店家 Instagram 上看得到的貼文，都是這張紙。紙換過顏色，品項有加有減；下面的價目照 2023 年 8 月粉專的菜單，現場價格可能已經調整。</p>
   </div>
-  <div class="strip">
+  <div class="strip" data-zoom-group>
     <figure><b>2021</b><span>4 月・Instagram</span><img src="img/own/ig03.webp" width="640" height="464" alt="2021 年的點單紙，牛皮色紙、深藍字" loading="lazy"></figure>
     <figure><b>2022</b><span>6 月・Instagram</span><img src="img/own/ig02.webp" width="640" height="464" alt="2022 年的點單紙，淺黃色紙" loading="lazy"></figure>
     <figure><b>2023</b><span>7 月・Instagram</span><img src="img/own/ig01.webp" width="640" height="452" alt="2023 年的點單紙，白紙黑字" loading="lazy"></figure>
@@ -139,7 +180,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 <section class="menu" id="menu" aria-labelledby="mt">
   <div class="wrap">
     <div class="mh">
-      <h2 id="mt">價目</h2>
+      <h2 id="mt" data-lines>價目</h2>
       <p>照店家粉專貼的菜單（2023 年 8 月），價格以現場為準。按 M 或 L 加一杯進外帶清單，再按一次拿掉。加熱 +5 元。</p>
     </div>
     <div class="cols" id="cols"></div>
@@ -148,7 +189,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 </section>
 
 <section class="wrap info" id="where">
-  <h2>時間地點</h2>
+  <h2 data-lines>時間地點</h2>
   <p><b>每天 10:00–21:00</b>照 Google 地圖。沒有外送，平常老闆一個人顧店，請到店拿。</p>
   <p><b>仁義街 72-1 號 1 樓</b>臺中市南區，中興大學附近。<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F">Google 地圖導航</a></p>
   <p><b>0905-470-458</b>電話和 LINE 都是這支。大量訂購請先打電話或傳 LINE，確認杯數和取飲料時間。</p>
@@ -163,6 +204,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const cols=document.getElementById('cols'),picked=new Map();

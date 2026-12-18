@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/own/mark-red.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>紅線茶舖｜台中南區仁義街・中興大學（店標風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -25,10 +25,27 @@ header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}
 @media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 
-/* 首屏：直書店名、一顆大店標、右邊三句話 */
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(48px,7vw,96px)}
-.hero h1{writing-mode:vertical-rl;font:900 clamp(56px,7vw,104px)/1.1 "Noto Serif TC",serif;letter-spacing:.18em;color:var(--ink)}
-.hero .seal{width:min(100%,440px);justify-self:center}
+/* 首屏：特大的直書店名壓在一顆很大的朱紅店標上，像剛蓋好的印；開場時印「蓋」下去，往下捲時印慢慢轉開、放大，店名往上退 */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);align-items:start;padding-top:clamp(28px,4vw,64px);padding-bottom:clamp(56px,8vw,112px)}
+.hero h1{grid-column:1/4;grid-row:1;justify-self:start;position:relative;z-index:2;writing-mode:vertical-rl;font:900 clamp(84px,10.4vw,168px)/1.06 "Noto Serif TC",serif;letter-spacing:.12em;color:var(--ink);paint-order:stroke fill;-webkit-text-stroke:.09em var(--bg)}
+.stamp{grid-column:2/9;grid-row:1;margin-top:clamp(24px,4vw,64px);position:relative;z-index:1}
+.hero .seal{width:100%;max-width:640px;margin:0 auto;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
+.stamp figcaption{margin-top:6px;font-size:14px;color:var(--soft);text-align:right;padding-right:6%}
+.hero .txt{grid-column:9/13;grid-row:1;align-self:end;position:relative;z-index:2}
+.three i{font-style:normal}
+.hero .lead{font-size:clamp(22px,2vw,26px)}
+@media (prefers-reduced-motion:no-preference){.hero .seal{animation:hx-stamp .95s cubic-bezier(.2,.9,.3,1.15) .05s both}}
+@keyframes hx-stamp{0%{opacity:0;scale:1.28;rotate:-6deg}60%{opacity:1}100%{scale:1;rotate:0deg}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .hero .seal{animation:hx-stamp .95s cubic-bezier(.2,.9,.3,1.15) .05s both,hx-turn linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+    .hero h1{animation:hx-up linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+  }
+}
+@keyframes hx-turn{to{transform:translateY(-6%) rotate(10deg) scale(1.1)}}
+@keyframes hx-up{to{transform:translateY(-16%);opacity:.3}}
+main{overflow-x:clip}
 .hero .where{font-size:16px;color:var(--soft)}
 .hero .where span{white-space:nowrap}
 .hero .lead{margin-top:14px;font:600 clamp(24px,2.4vw,32px)/1.6 "Noto Serif TC",serif;text-wrap:pretty}
@@ -77,12 +94,15 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 @media (max-width:960px){
   header nav{display:none}
-  .hero{grid-template-columns:auto minmax(0,1fr)}
-  .hero .txt{grid-column:1/-1}
+  .hero{row-gap:28px}
+  .hero h1{grid-column:1/5}
+  .stamp{grid-column:4/13;margin-top:8vw}
+  .hero .txt{grid-column:1/-1;grid-row:2}
   .shop{grid-template-columns:1fr}
 }
 @media (max-width:520px){
-  .hero h1{font-size:50px}
+  .hero h1{font-size:19vw}
+  .stamp{grid-column:3/13}
   .hd,.row{grid-template-columns:1fr 52px 52px;gap:4px}
   .cat{grid-template-columns:36px 1fr;gap:0 10px}
   .cat h3{font-size:19px;padding-right:6px}
@@ -92,6 +112,8 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
   .cart .ghost{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 店標圖左右被切平，開場時修成圓的 */
+.lx-intro img{-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
 </style></head><body>
 <header class="wrap">
   <b>紅線茶舖</b>
@@ -101,14 +123,14 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <main>
 <section class="wrap hero">
-  <h1>紅線茶舖</h1>
-  <img class="seal" src="img/own/mark-red.png" width="600" height="600" alt="紅線茶舖的圓形店標" fetchpriority="high">
+  <h1 data-lines>紅線茶舖</h1>
+  <figure class="stamp"><img class="seal" src="img/own/mark-red.png" width="600" height="600" alt="紅線茶舖的圓形店標" fetchpriority="high"><figcaption>店標・取自店家 Instagram 大頭貼</figcaption></figure>
   <div class="txt">
     <p class="where"><span>台中南區・仁義街 72-1 號</span>・<span>每天 10:00–21:00</span></p>
     <p class="lead">從中山醫搬到仁義街的老茶舖，<br>平常老闆一個人顧店。</p>
     <ul class="three">
       <li><b>加珍珠</b><span>不用錢。</span></li>
-      <li><b class="num">M 杯・L 杯</b><span>M 約 700cc、L 約 960cc。功夫茶 M 30、L 35。</span></li>
+      <li><b class="num">M 杯・L 杯</b><span>M 約 700cc、L 約 960cc。功夫茶 M <i data-count>30</i>、L <i data-count>35</i>。</span></li>
       <li><b>自己帶杯子</b><span>每杯折 5 元。</span></li>
     </ul>
     <div class="acts"><a class="btn" href="#menu">看價目</a><a class="tel num" href="tel:0905470458">打給老闆 0905-470-458</a></div>
@@ -118,7 +140,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 <section class="menu" id="menu" aria-labelledby="mt">
   <div class="wrap">
     <div class="mh">
-      <h2 id="mt">價目</h2>
+      <h2 id="mt" data-lines>價目</h2>
       <p>照店家粉專貼的菜單（2023 年 8 月），價格以現場為準。按 M 或 L 的價格加一杯進外帶清單，再按一次拿掉。</p>
     </div>
     <div class="cols" id="cols"></div>
@@ -128,7 +150,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <section class="wrap shop" id="shop">
   <div class="say">
-    <h2 style="margin-bottom:28px">一個人顧的店</h2>
+    <h2 style="margin-bottom:28px" data-lines>一個人顧的店</h2>
     <p><b>沒有外送</b>平常只有老闆一個人顧店，請到店拿。</p>
     <p><b>趕時間先打電話</b>電話和 LINE 都是 0905-470-458，先說好大小、甜度、冰塊。</p>
     <p><b>辦活動要很多杯</b>大量訂購請先打電話或傳 LINE，確認杯數和取飲料時間。</p>
@@ -150,6 +172,7 @@ footer a.map{display:inline-block;padding:10px 0;font-weight:700;color:var(--ink
 
 <script src="menu.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 <script>
 {
   const cols=document.getElementById('cols'),picked=new Map();
