@@ -20,14 +20,14 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--m)}
 .serif{font-family:"Noto Serif TC",serif}
 .num{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:2px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:var(--red-d)}}
 .btn:active{transform:scale(.98)}
 
-header{display:flex;align-items:center;gap:26px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+header{display:flex;align-items:center;gap:26px;padding-block:clamp(10px,1.2vw,14px);border-bottom:1px solid var(--line)}
 header b{font:900 20px "Noto Serif TC",serif;letter-spacing:.2em;margin-right:auto}
 header nav{display:flex;gap:26px}
 header nav a{text-decoration:none;padding:10px 0}
@@ -56,7 +56,7 @@ header nav a{text-decoration:none;padding:10px 0}
 main{overflow-x:clip}
 .hero .where{font-size:16px;color:var(--soft)}
 .hero .where span{white-space:nowrap}
-.hero .lead{margin-top:14px;font:600 clamp(24px,2.4vw,32px)/1.6 "Noto Serif TC",serif;text-wrap:pretty}
+.hero .lead{margin-top:14px;font:600 clamp(21px,1.95vw,25px)/1.6 "Noto Serif TC",serif;text-wrap:pretty}
 .three{list-style:none;margin-top:26px;border-top:2px solid var(--red)}
 .three li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
 .three b{color:var(--red);font-weight:700}

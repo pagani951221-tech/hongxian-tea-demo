@@ -20,7 +20,7 @@
 body{background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em;text-autospace:normal}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--m)}
 .num{font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;transition:background-color 150ms}
 @media (hover:hover){.btn:hover{background:var(--blue-d)}}
@@ -28,7 +28,7 @@ a{color:inherit}
 .btn.line{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
 @media (hover:hover){.btn.line:hover{background:var(--tint)}}
 
-header{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+header{display:flex;align-items:center;gap:14px;padding-block:clamp(10px,1.2vw,14px)}
 header img{width:44px;border-radius:50%}
 header b{font-size:19px;font-weight:900;letter-spacing:.1em;margin-right:auto}
 header .tel{font-weight:700;text-underline-offset:6px;padding:10px 0}
