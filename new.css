@@ -35,13 +35,14 @@ footer{position:relative;z-index:2;padding:0 var(--gut) 48px;font-size:15.5px}fo
 @media(min-width:901px) and (min-aspect-ratio:17/10){.t{left:64%;top:auto;bottom:8.4vw;translate:none}h1{font-size:min(15vw,calc((max(100svh - 44px,596px) - 8.4vw - 214px)/2))}.t p{margin-top:22px}.t .cta{margin-top:18px}}
 @media(min-width:701px) and (max-width:1180px){.top{grid-template-columns:auto 1fr 1fr}.top h2{grid-column:2/-1}.top p{grid-column:auto}.top p:first-of-type{grid-column:1/3}}
 @media(max-width:900px){
- .hero{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--y)}.film{position:relative;inset:auto;aspect-ratio:.94;max-height:60svh}.film video,.film img{object-position:50% 100%}.hero::after,.hero::before{display:none}.film::after{content:"";position:absolute;inset:auto 0 0;height:8%;background:linear-gradient(#F8C26C00,#F8C26C);z-index:2;mask:linear-gradient(90deg,#000 70%,#0000 96%)}
- .t{position:relative;left:auto;right:auto;top:auto;translate:none;padding:4px var(--gut) 10px}h1{font-size:22.4vw;white-space:nowrap}h1 span{display:inline}.t p{margin-top:16px;font-size:17px}.t .cta{margin-top:16px}
+ .hero{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--y)}.film{position:relative;inset:auto;aspect-ratio:.94;height:max(100svh - 44px - 166px - 22.2vw,300px);max-height:min(60svh,106.4vw)}.film video,.film img{object-position:50% 100%}.hero::after,.hero::before{display:none}.film::after{content:"";position:absolute;inset:auto 0 0;height:8%;background:linear-gradient(#F8C26C00,#F8C26C);z-index:2;mask:linear-gradient(90deg,#000 70%,#0000 96%)}
+ .t{position:relative;left:auto;right:auto;top:auto;translate:none;margin-top:-20px;padding:0 var(--gut) 10px}h1{font-size:22.4vw;white-space:nowrap}h1 span{display:inline}.t p{margin-top:12px;font-size:17px}.t .cta{margin-top:14px}
  .btn{padding:0 20px}
  .slip{margin-top:44px;width:calc(100% - 20px)}.list li,.hd{grid-template-columns:7em 50px 50px 1fr!important}
  .go{grid-template-columns:minmax(0,1fr);padding-top:120px;gap:0}.go h2+div{margin-top:62px}.go h2{font-size:9.2vw}#total{font-size:20px;flex:1 1 100%}.sum .btn{flex:1;white-space:nowrap;padding:0 8px}
 }
 @media(max-width:700px){.list{columns:1}.list li{border-right:0;height:47px}.list button{height:46px}}
+@media(max-width:374px){.t p{font-size:16px;letter-spacing:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 li,dd,figcaption,p{text-wrap-style:pretty}
