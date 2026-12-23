@@ -6,10 +6,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="only light">
 <title>紅線茶鋪｜台中南區仁義街・中興大學</title>
-<meta name="description" content="紅線茶鋪，台中市南區仁義街72-1號，中興大學附近。功夫茶 30 元起、奶茶 45 元起，加珍珠免費。每天 10:00–21:00。">
+<meta name="description" content="紅線茶鋪，台中市南區仁義街72-1號，中興大學附近。功夫茶 30 元起、奶茶 50 元起，加珍珠免費。每天 10:00–21:00。">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="紅線茶鋪｜台中南區仁義街・中興大學">
-<meta property="og:description" content="功夫茶 30 元起，奶茶 45 元起，加珍珠不用錢。每天 10:00–21:00，沒有外送，外帶先打電話或傳 LINE。">
+<meta property="og:description" content="功夫茶 30 元起，奶茶 50 元起，加珍珠不用錢。每天 10:00–21:00，沒有外送，外帶先打電話或傳 LINE。">
 <meta property="og:image" content="https://pagani951221-tech.github.io/hongxian-tea-demo/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://pagani951221-tech.github.io/hongxian-tea-demo/">
@@ -55,13 +55,7 @@
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);font-weight:700;text-decoration:none}
 @media (hover:hover){.foot-nav a:hover{text-decoration:underline;text-underline-offset:5px;border-color:currentColor}}
 /* 店家故事 */
-.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);margin:0 var(--m);align-items:center}
-.story .yr{font:900 clamp(96px,16vw,220px)/.9 var(--head);color:var(--brand)}
-.story .yr small{display:block;font:700 clamp(20px,2vw,28px)/1.3 var(--body);color:var(--ink);margin-top:12px}
-.story ol{list-style:none;display:grid;gap:12px;counter-reset:s}
-.story li{background:var(--paper);padding:18px 20px 18px 64px;border-radius:var(--r);position:relative;counter-increment:s}
-.story li::before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--ink);font-weight:700;display:grid;place-items:center}
-.story li b{display:block;font-size:19px}
+.story{margin:0 var(--m)}
 /* 大量訂購 */
 .group{margin:0 var(--m);background:var(--ink);color:#F1EEEA;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
 .group h3{font-size:clamp(26px,3vw,40px);color:var(--hi)}
@@ -89,6 +83,28 @@
 @keyframes fill{from{transform:scaleY(0)}}
 .intro p{font:900 clamp(24px,5vw,40px)/1.2 var(--head);letter-spacing:.04em;min-height:1.2em}
 @media (prefers-reduced-motion:reduce){.ticker .tk{animation:none;flex-wrap:wrap;white-space:normal}.ticker [aria-hidden]{display:none}.intro{display:none}}
+/* 檢查後補的，四個舊首頁一樣。style.css 現在的新頁面也在用，所以改在這裡 */
+.nb,.group p a{white-space:nowrap}
+p,li{text-wrap-style:pretty}
+.nm,.pick>span,.cat small{text-wrap-style:balance}
+.cat small{word-break:keep-all;overflow-wrap:anywhere}
+html[data-style="cafe"] :is(.story,.tips) li{box-shadow:none}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar{opacity:1}
+html:is([data-style="sign"],[data-style="chalk"],[data-style="fresh"]) .bar>:not(.btn){opacity:.9}
+html[data-style="fresh"] .sign{position:relative;z-index:1}
+html[data-style="cafe"] .below::before{right:max(0px,calc(var(--m) - 4vw))}
+html[data-style="chalk"] .story li:nth-child(n){background:none;transform:none}
+@media (min-width:761px){footer{padding-bottom:96px}.route{margin-top:24px}}
+/* 橫放的平板：價目表排兩欄時，品名和價格會疊在一起，改一欄、說明卡放寬 */
+@media (min-width:861px) and (max-width:1139px){.wall{grid-template-columns:1fr 1fr}.rows{grid-template-columns:1fr}}
+@media (max-width:359px),(min-width:1140px) and (max-width:1279px){html[data-style="chalk"] .pick{font-size:18px}}
+@media (max-width:1139px){html[data-style="sign"] .rows .row+.row{border-top:1px solid var(--tone)}html[data-style="cafe"] .rows .row+.row{border-top:1px solid rgba(30,26,23,.06)}}
+@media (max-width:760px){
+  .callbar{left:0;right:0;bottom:0;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -8px 20px -12px rgba(20,20,20,.35)}
+  .route .line{margin-top:52px}
+  html[data-style="cafe"] .group{margin:0 12px;border-radius:6px}
+}
+@media (max-width:380px){.styler{padding:6px 4px}.styler button{padding:0 10px}}
 </style>
 <script>{const s=new URLSearchParams(location.search).get('style');if(s&&/^[a-z]+$/.test(s))document.documentElement.dataset.style=s}</script>
 </head>
@@ -116,7 +132,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <header class="sign" id="top">
   <div class="bar">
-    <span>台中南區・仁義街 72-1 號・中興大學附近</span>
+    <span>台中南區・仁義街 72-1&nbsp;號・<span class="nb">中興大學附近</span></span>
     <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#group">大量訂購</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0905470458">0905-470-458</a></nav>
     <a class="btn hi order-btn" href="#order">外帶點餐<span class="num cnt" hidden></span></a>
   </div>
@@ -126,7 +142,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <main>
 <div class="below">
   <div class="txt">
-    <p class="lead rise d1">功夫茶 30 元起，奶茶 45 元起，<br>加珍珠不用錢。</p>
+    <p class="lead rise d1">功夫茶 30 元起，奶茶 50 元起，<br>加珍珠不用錢。</p>
     <p class="sub rise d2">從中山醫搬到中興大學附近的仁義街。平常只有老闆一個人顧店，沒有外送；大量訂購或趕時間，先打電話或傳 LINE 給老闆。</p>
     <div class="acts rise d3">
       <a class="btn" href="tel:0905470458">打電話訂飲料</a>
@@ -140,7 +156,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="menu" aria-labelledby="menuTitle">
   <div class="shead in-m">
     <h2 id="menuTitle" class="reveal">價目表</h2>
-    <p class="reveal d1">照店家粉專貼的菜單（2023 年 8 月）。M 約 700cc、L 約 960cc。點品名選大小、甜度和冰塊，再加進外帶清單。</p>
+    <p class="reveal d1">照店家 Instagram 貼的點單紙（2026 年 6 月），價格以現場為準。M 約 700cc、L 約 960cc。點品名選大小、甜度和冰塊，再加進外帶清單。</p>
   </div>
   <div class="when" aria-live="polite">
     <p><span>外帶取飲料</span><b class="num" id="whenText">—</b></p>
@@ -175,7 +191,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
     <ol class="reveal d2">
       <li><b>從中山醫搬過來的老店</b>現在開在中興大學附近的仁義街 72-1 號。</li>
       <li><b>平常只有老闆一個人顧店</b>沒有外送；大量訂購或趕時間，先打電話或傳 LINE 給老闆。</li>
-      <li><b>功夫茶 30 元起，加珍珠不用錢</b>奶茶 45 元起，自備杯子每杯再折 5 元。</li>
+      <li><b>功夫茶 30 元起，<span class="nb">加珍珠不用錢</span></b>奶茶 50 元起，自備杯子每杯再折 5 元。</li>
     </ol>
   </div>
 </section>
@@ -183,8 +199,8 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="group" aria-labelledby="groupTitle">
   <div class="group reveal">
     <div>
-      <h3 id="groupTitle">辦活動、公司要訂很多杯？</h3>
-      <p>平常只有老闆一個人顧店，也沒有外送。大量訂購請先打電話或傳 LINE 給老闆（0905-470-458），確認杯數和取飲料時間。網站的外帶清單可以先選好，按「複製點單」貼到 LINE。</p>
+      <h3 id="groupTitle">大量訂購</h3>
+      <p>平常只有老闆一個人顧店，也沒有外送。大量訂購請先打電話或傳 LINE 給老闆（<span class="nb">0905-470-458</span>），確認杯數和取飲料時間。網站的外帶清單可以先選好，按「複製點單」貼到 LINE。</p>
     </div>
     <a class="btn hi" href="tel:0905470458">打電話給老闆</a>
   </div>
@@ -193,7 +209,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-      <div class="qa"><h3>外帶要怎麼訂？</h3><p>打電話或傳 LINE 給老闆：0905-470-458。網站的外帶清單可以先選好大小、甜度、冰塊，按「複製點單」貼到 LINE 傳過去。</p></div>
+      <div class="qa"><h3>外帶要怎麼訂？</h3><p>打電話或傳 LINE 給老闆：<span class="nb">0905-470-458</span>。網站的外帶清單可以先選好大小、甜度、冰塊，按「複製點單」貼到 LINE 傳過去。</p></div>
       <div class="qa"><h3>有外送嗎？</h3><p>沒有外送。平常只有老闆一個人顧店，請到店拿。</p></div>
       <div class="qa"><h3>加珍珠要加錢嗎？</h3><p>不用，加珍珠免費。</p></div>
       <div class="qa"><h3>M 杯和 L 杯差多少？</h3><p>M 約 700cc、L 約 960cc。</p></div>
@@ -216,7 +232,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
       <p class="addr">臺中市南區<br>仁義街 72-1 號 1 樓</p>
       <ul class="tips">
         <li>中興大學附近，從中山醫搬過來的老店</li>
-        <li>沒有外送；大量訂購先打電話或傳 LINE：0905-470-458</li>
+        <li>沒有外送；大量訂購先打電話或傳 LINE：<span class="nb">0905-470-458</span></li>
         <li>自備杯子每杯折 5 元</li>
       </ul>
       <div class="acts">
@@ -234,7 +250,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   <nav class="foot-nav" aria-label="頁尾選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="tel:0905470458">打電話 0905-470-458</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B4%85%E7%B7%9A%E8%8C%B6%E8%88%96+%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E4%BB%81%E7%BE%A9%E8%A1%9772-1%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a></nav>
   <div class="meta">
     <p>臺中市南區仁義街 72-1 號 1 樓・電話／LINE <span class="num">0905-470-458</span>・每天 10:00–21:00・取飲料時間可選到 <span class="num" data-last></span></p>
-    <p class="credit">提案用示範網站，非店家官方網站。價目表照店家 Facebook 粉專貼的菜單，營業時間照 Google 地圖，客人評論節錄自 Google 地圖。照片是示意圖，不是店家飲料：黑糖珍珠鮮奶 <a href="https://commons.wikimedia.org/wiki/File:A_bubble_tea_with_tapioca_pearls,_July_2018.jpg" target="_blank" rel="noopener">sam651030</a>（CC0）、冰紅茶 Alexander Duncan（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
+    <p class="credit">提案用示範網站，非店家官方網站。價目表照店家 Instagram 貼的點單紙，營業時間照 Google 地圖，客人評論節錄自 Google 地圖。照片是示意圖，不是店家飲料：黑糖珍珠鮮奶 <a href="https://commons.wikimedia.org/wiki/File:A_bubble_tea_with_tapioca_pearls,_July_2018.jpg" target="_blank" rel="noopener">sam651030</a>（CC0）、冰紅茶 Alexander Duncan（<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash 授權</a>）。</p>
   </div>
 </footer>
 
@@ -307,6 +323,7 @@ console.assert(priceOf({m:40,l:null,cat:'咖啡'},{size:'L',ice:'熱'})===40,'�
 const radios=(name,list,checked)=>`<fieldset><legend>${{size:'大小',sugar:'甜度',ice:'冰塊'}[name]}</legend>`+
   list.map(v=>`<label><input type="radio" name="${name}" value="${v}"${v===checked?' checked':''}><span>${v}${name==='ice'&&v==='熱'?' +5':''}</span></label>`).join('')+'</fieldset>';
 let cur=0;
+const stick=()=>{side.style.top=Math.min(84,innerHeight-side.offsetHeight-76)+'px'};addEventListener('resize',stick); // 說明卡比螢幕高時，往下滑要看得到最下面的按鈕
 const sideHome=side.parentNode;matchMedia('(max-width:860px)').addEventListener('change',e=>{if(!e.matches)sideHome.append(side)});
 function show(i,scroll){
   cur=i;const m=MENU[i],img=CATS[m.cat].img,coffee=m.cat==='咖啡';
@@ -321,6 +338,7 @@ function show(i,scroll){
   updatePrice();
   if(!reduce){side.classList.remove('swap');void side.offsetWidth;side.classList.add('swap')}
   // 手機：說明卡搬到點的那一列下面，畫面不會跳回最上面；電腦版留在右邊
+  stick();
   if(scroll){const r=picks[i].closest('.row')||picks[i];r.after(side);if(side.getBoundingClientRect().bottom>innerHeight-80)r.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}else if(side.parentNode!==sideHome)sideHome.append(side);
 }
 function chosen(){
@@ -365,7 +383,7 @@ function render(){
 }
 // 加購推薦：第一次加飲料時推薦客人首推的半糖蜂蜜牛奶（菜單上的品項和價格），每次開頁只問一次
 const HONEY=MENU.findIndex(m=>m.name==='蜂蜜牛奶'),HONEY_OPT={size:'L',sugar:'半糖',ice:'少冰',pearl:false},up=document.getElementById('upsell');let asked=false;
-console.assert(HONEY>=0&&priceOf(MENU[HONEY],HONEY_OPT)===65,'蜂蜜牛奶 L 應為 65');
+console.assert(HONEY>=0&&priceOf(MENU[HONEY],HONEY_OPT)===70,'蜂蜜牛奶 L 應為 70');
 document.getElementById('upPrice').textContent=money(priceOf(MENU[HONEY],HONEY_OPT));
 function offerHoney(i){
   if(asked||i===HONEY||[...cart.values()].some(c=>c.i===HONEY))return;
@@ -378,7 +396,7 @@ document.getElementById('menu').addEventListener('click',e=>{
   const qb=e.target.closest('[data-quick]');
   if(qb){const i=+qb.dataset.quick,m=MENU[i];addCup(i,m.cat==='咖啡'?{size:'',sugar:'',ice:'',pearl:false}:{size:m.l?'L':'',sugar:'半糖',ice:'少冰',pearl:false});offerHoney(i);return}
   const b=e.target.closest('button[data-d]');
-  if(b){const c=cart.get(b.dataset.k);c.n=Math.min(10,c.n+ +b.dataset.d);if(c.n<=0)cart.delete(b.dataset.k);render()}
+  if(b){const c=cart.get(b.dataset.k);c.n=Math.min(30,c.n+ +b.dataset.d);if(c.n<=0)cart.delete(b.dataset.k);render()}
 });
 
 // 取飲料時間：今天（或下一個營業日）每 15 分鐘一格，至少 15 分鐘後
@@ -411,7 +429,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
 });
 render();
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'9999px 0px -12% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 }
 </script>
