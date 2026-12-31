@@ -37,7 +37,7 @@ const cup=i=>{const[a,b=a]=CO[i].split('/');return`<svg class="cup" viewBox="0 0
       else{const k=cur,v=V[k];await ready(v);if(cur!=k)continue;await seek(v,RM?TP-.02:0);mid();P.classList.add('in');top(v);if(!RM)await part(v,TP,1);at=k}}busy=0};
   const pick=k=>{cur=k==cur?-1:k;B.forEach((b,j)=>b.setAttribute('aria-pressed',j==cur));$('.one').hidden=cur<0;$('#sok').textContent='';if(cur>=0){const d=DR[IX[cur]];$('#nm').textContent=d[0].replace(/（.*/,'');$('#ct').textContent=KD[cur];$('#add').innerHTML=(d[2]?[['M',d[1]],['L',d[2]]]:[['M',d[1]]]).map(([z,n],j)=>`<button class="btn${j?' ln':''}" data-z="${z}">記一杯${d[2]?' '+z:''} ${n} 元</button>`).join('')}go()};
   B.forEach((b,k)=>b.addEventListener('click',()=>pick(k)));P.addEventListener('click',()=>cur>=0&&pick(cur));
-  $('#add').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(`button[data-z=${b.dataset.z}]`,ROW[IX[cur]]).click();$('#sok').innerHTML=`已經記到點單紙，現在 ${$('#total').textContent}。<a class="tl" href="#menu">看點單紙</a>`});
+  $('#add').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(`button[data-z=${b.dataset.z}]`,ROW[IX[cur]]).click();$('#sok').innerHTML=`<span>記好了，共 ${$('#total').textContent.replace('\u3000',' ')}。</span><a class="tl" href="#menu">看點單紙</a>`});
   if(!RM){near(F,()=>load(A));let done=0;new IntersectionObserver(async([e],o)=>{if(!e.isIntersecting||done)return;done=1;o.disconnect();await ready(A);if(cur<0){top(A);play(A)}setTimeout(()=>V.forEach((v,k)=>setTimeout(()=>load(v),k*250)),1500)},{threshold:.35}).observe(F)}}
 
 // 紅線：從杯子牽到右邊，接到六杯那張桌子；再從左邊出來，壓在點單紙下面，最後在電話號碼底下打結
